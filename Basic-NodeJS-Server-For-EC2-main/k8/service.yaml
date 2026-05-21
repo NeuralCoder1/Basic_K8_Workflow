@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: auth-service
+  namespace: default
+
+spec:
+  type: ClusterIP
+
+  selector:
+    app: auth-pod # must match pod label in deployment.yaml > spec.template.metadata.labels.app
+
+  ports:
+    - protocol: TCP
+      port: 3000 # publicly accessible port (Ingress forwards traffic here)
+      targetPort: 3000 # container port inside the pod
+
+  sessionAffinity: None
+  # Options:
+  # - ClientIP → sticky sessions
+  # - None     → default load balancing behavior
+  
